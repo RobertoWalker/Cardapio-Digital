@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cardápio Digital</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e0e0e0);
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: linear-gradient(90deg, #c62828, #ff5252);
+      color: white;
+      padding: 25px 20px;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+    }
+    header img {
+      width: 80px;
+      height: 80px;
+      margin-right: 20px;
+    }
+    header .title-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 5px 0 0 0;
+      font-size: 1em;
+    }
+    .category-buttons {
+      margin: 20px 0;
+    }
+    .category-buttons button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      font-size: 1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(90deg, #c62828, #ff5252);
+      transition: transform 0.2s, background 0.3s;
+    }
+    .category-buttons button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff5252, #c62828);
+    }
+    .menu {
+      display: flex;
+      gap: 20px;
+      padding: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .item {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 200px;
+    }
+    .item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+    .item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .item:hover img {
+      transform: scale(1.05);
+    }
+    .info {
+      padding: 15px;
+    }
+    .info h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #c62828;
+    }
+    .info p {
+      margin: 5px 0;
+    }
+    .price {
+      font-weight: bold;
+      color: #ff5252;
+      font-size: 16px;
+    }
+    .whatsapp {
+      display: inline-block;
+      margin: 20px;
+      padding: 15px 25px;
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .whatsapp:hover {
+      background: linear-gradient(90deg, #128C7E, #25D366);
+      transform: scale(1.05);
+    }
+    .qr-code {
+      display: block;
+      margin: 30px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .qr-code:hover {
+      transform: scale(1.05);
+    }
+  .cart {
+      background: linear-gradient(90deg, #c62828, #ff5252);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      font-weight: bold;
+      font-size: 1em;
+      border: none;
+      margin: 0 10px;
+    }
+    .cart:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff5252, #c62828);
+    }
+    .cart-count {
+      background: #ffeb3b;
+      color: #c62828;
+      border-radius: 50%;
+      padding: 3px 7px;
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 12px;
+      min-width: 18px;
+      text-align: center;
+      display: inline-block;
+    }
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+    }
+    .cart-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-item button {
+      background: #ff5252;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cart-total {
+      font-size: 18px;
+      font-weight: bold;
+      color: #c62828;
+      margin: 20px 0;
+      text-align: right;
+    }
+    .order-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .order-btn:hover {
+      background: linear-gradient(90deg, #128C7E, #25D366);
+    }
+    .add-to-cart {
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    .add-to-cart:hover {
+      background: linear-gradient(90deg, #128C7E, #25D366);
+    }
+    .close-cart {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+    }
+    .address-input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    .address-input:focus {
+      outline: none;
+      border-color: #c62828;
+    }
+    .notes-input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 80px;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+    .notes-input:focus {
+      outline: none;
+      border-color: #c62828;
+    }
+    .pix-section {
+      display: none;
+      margin: 15px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 10px;
+      border: 2px dashed #28a745;
+      text-align: center;
+    }
+    .pix-section.show {
+      display: block;
+    }
+    .pix-section h4 {
+      margin: 0 0 10px 0;
+      color: #28a745;
+      font-size: 16px;
+    }
+    .pix-key {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-weight: bold;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+    }
+    .copy-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .copy-btn:hover {
+      background: #218838;
+    }
+    .payment-methods {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f8f8f8;
+      border-radius: 10px;
+    }
+    .payment-methods h4 {
+      margin: 0 0 15px 0;
+      color: #333;
+      font-size: 16px;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      padding: 10px;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .payment-option:hover {
+      background: #f0f0f0;
+    }
+    .payment-option input[type="radio"] {
+      margin-right: 10px;
+    }
+    .payment-option label {
+      cursor: pointer;
+      flex: 1;
+    }
+    .payment-icon {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+    .order-summary {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      border-left: 4px solid #ffc107;
+    }
+    .order-summary h4 {
+      margin: 0 0 10px 0;
+      color: #856404;
+    }
+    .finalize-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(90deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 15px;
+    }
+    .finalize-btn:hover {
+      background: linear-gradient(90deg, #218838, #1ea085);
+      transform: translateY(-2px);
+    }
+    .finalize-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .success-message {
+      display: none;
+      background: linear-gradient(90deg, #28a745, #20c997);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 20px 0;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    .success-message h3 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+    .close-cart:hover {
+      color: #333;
+    }
+  </style>
+</head>
+<body onload="showHighlights()">
+  <header>
+    <img src="logo.jpeg"Logo do Restaurante">
+    <div class="title-container">
+      <h1>🍔 Cardápio Digital</h1>
+      <p>Escaneie o QR Code e peça pelo WhatsApp</p>
+      </div>
+      <div class="category-buttons">
+        <button onclick="showHighlights()">Início</button>
+        <button onclick="filterMenu('comidas')">Comidas</button>
+        <button onclick="filterMenu('bebidas')">Bebidas</button>
+        <button onclick="filterMenu('doces')">Doces</button>
+        <button class="cart" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
+        </div>
+    </div>
+  </header>
+
+  
+
+  <div class="menu" id="menu">
+    <!-- Destaques carregados via JavaScript -->
+  </div>
+
+  <a class="whatsapp" href="https://wa.me/5513998064151" target="_blank">📲 Fazer Pedido pelo WhatsApp</a>
+
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close-cart" onclick="closeCart()">&times;</span>
+      <h2>🛒 Seu Pedido</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+      
+      <div style="margin-top: 20px;">
+        <label for="customerName" style="font-weight: bold; color: #333;">👤 Nome do Cliente:</label>
+        <input type="text" id="customerName" class="address-input" placeholder="Digite seu nome completo">
+      </div>
+      
+      <div style="margin-top: 20px;">
+        <label for="address" style="font-weight: bold; color: #333;">📍 Endereço de Entrega:</label>
+        <input type="text" id="address" class="address-input" placeholder="Rua, Avenida, etc...">
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <input type="text" id="number" class="address-input" placeholder="Número" style="flex: 0 0 100px;">
+          <input type="text" id="complement" class="address-input" placeholder="Complemento (opcional)" style="flex: 1;">
+        </div>
+        <input type="text" id="neighborhood" class="address-input" placeholder="Bairro" style="margin-top: 10px;">
+        <input type="text" id="city" class="address-input" placeholder="Cidade" style="margin-top: 10px;">
+      </div>
+      
+      <div class="payment-methods">
+        <h4>💳 Forma de Pagamento:</h4>
+        <div class="payment-option">
+          <input type="radio" id="pix" name="payment" value="pix" checked onchange="togglePixSection()">
+          <label for="pix">
+            <span class="payment-icon">📱</span>
+            PIX (Na hora)
+          </label>
+        </div>
+        <div class="payment-option">
+          <input type="radio" id="card" name="payment" value="card" onchange="togglePixSection()">
+          <label for="card">
+            <span class="payment-icon">💳</span>
+            Cartão (Máquina na entrega)
+          </label>
+        </div>
+        <div class="payment-option">
+          <input type="radio" id="money" name="payment" value="money" onchange="togglePixSection()">
+          <label for="money">
+            <span class="payment-icon">💵</span>
+            Dinheiro (Trocar na entrega)
+          </label>
+        </div>
+      </div>
+      
+      <div class="pix-section" id="pixSection">
+        <h4>📱 Chave PIX para Pagamento:</h4>
+        <div class="pix-key" id="pixKey">13998064151</div>
+        <button class="copy-btn" onclick="copyPixKey()">📋 Copiar Chave PIX</button>
+        
+        <div style="margin: 15px 0;">
+          <h5 style="margin: 0 0 10px 0; color: #28a745;">QR Code PIX:</h5>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=13.998064151&format=png&bgcolor=FFFFFF&color=000000" alt="QR Code PIX" style="border-radius: 10px; border: 2px solid #ddd;">
+        </div>
+        
+        <p style="margin: 10px 0 0 0; font-size: 12px; color: #666;">
+          Escaneie o QR Code ou copie a chave acima
+        </p>
+      </div>
+      
+      <div class="order-summary">
+        <h4>📋 Resumo do Pedido:</h4>
+        <div id="orderSummaryText">Preencha os dados para ver o resumo</div>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label for="notes" style="font-weight: bold; color: #333;">📝 Observações:</label>
+        <textarea id="notes" class="notes-input" placeholder="Alguma observação sobre o pedido?"></textarea>
+      </div>
+      
+      <div class="success-message" id="successMessage">
+        <h3>✅ Pedido Confirmado!</h3>
+        <p>Seu pedido foi recebido e está sendo preparado.</p>
+        <p>Tempo estimado: 30-45 minutos</p>
+        <p style="margin-top: 10px; font-size: 12px; color: #666;">
+          <button onclick="reopenCart()" style="background: #fff; color: #28a745; border: 1px solid #28a745; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            📋 Ver Detalhes do Pedido
+          </button>
+        </p>
+      </div>
+      
+      <button class="order-btn" onclick="sendOrder()" id="whatsappBtn">📱 Enviar pelo WhatsApp</button>
+      <button class="finalize-btn" onclick="finalizeOrder()" id="finalizeBtn">🚀 Finalizar Pedido no Site</button>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="color: #c62828; margin-bottom: 15px;">📱 Escaneie para fazer seu pedido</h3>
+    <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/5513998064151&format=png&bgcolor=FFFFFF&color=000000" alt="QR Code do Cardápio">
+    <p style="margin-top: 10px; font-size: 14px; color: #666;">Aponte a câmera do celular</p>
+  </div>
+
+  <script>
+    const menu = document.getElementById('menu');
+    let cart = [];
+
+    // Adicionar listeners para atualizar o resumo
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = ['customerName', 'address', 'number', 'complement', 'neighborhood', 'city'];
+      inputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', updateOrderSummary);
+      });
+      
+      document.querySelectorAll('input[name="payment"]').forEach(radio => {
+        radio.addEventListener('change', updateOrderSummary);
+      });
+      
+      // Mostrar seção PIX se já estiver selecionado
+      togglePixSection();
+    });
+
+    function addToCart(item) {
+      const existingItem = cart.find(cartItem => cartItem.name === item.name);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({...item, quantity: 1});
+      }
+      updateCart();
+    }
+
+    function removeFromCart(itemName) {
+      cart = cart.filter(item => item.name !== itemName);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartCount = document.getElementById('cartCount');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      
+      cartItems.innerHTML = '';
+      let total = 0;
+      
+      cart.forEach(item => {
+        const itemTotal = parseFloat(item.price.replace('R$ ', '').replace(',', '.')) * item.quantity;
+        total += itemTotal;
+        
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              ${item.quantity}x ${item.price}
+            </div>
+            <button onclick="removeFromCart('${item.name}')">Remover</button>
+          </div>
+        `;
+      });
+      
+      cartTotal.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+      updateOrderSummary();
+    }
+
+    function openCart() {
+      document.getElementById('cartModal').style.display = 'block';
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').style.display = 'none';
+    }
+    
+    function reopenCart() {
+      document.getElementById('cartModal').style.display = 'block';
+    }
+
+    function togglePixSection() {
+      const pixSection = document.getElementById('pixSection');
+      const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
+      
+      if (selectedPayment === 'pix') {
+        pixSection.classList.add('show');
+      } else {
+        pixSection.classList.remove('show');
+      }
+      
+      updateOrderSummary();
+    }
+
+    function copyPixKey() {
+      const pixKey = document.getElementById('pixKey').textContent;
+      navigator.clipboard.writeText(pixKey).then(() => {
+        const copyBtn = event.target;
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copiado!';
+        copyBtn.style.background = '#218838';
+        
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.style.background = '#28a745';
+        }, 2000);
+      }).catch(() => {
+        // Fallback para navegadores mais antigos
+        const textArea = document.createElement('textarea');
+        textArea.value = pixKey;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        const copyBtn = event.target;
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copiado!';
+        copyBtn.style.background = '#218838';
+        
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.style.background = '#28a745';
+        }, 2000);
+      });
+    }
+
+    function updateOrderSummary() {
+      const customerName = document.getElementById('customerName').value;
+      const address = document.getElementById('address').value;
+      const number = document.getElementById('number').value;
+      const complement = document.getElementById('complement').value;
+      const neighborhood = document.getElementById('neighborhood').value;
+      const city = document.getElementById('city').value;
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const total = cart.reduce((sum, item) => {
+        return sum + (parseFloat(item.price.replace('R$ ', '').replace(',', '.')) * item.quantity);
+      }, 0);
+      
+      const paymentText = {
+        'pix': 'PIX',
+        'card': 'Cartão (Máquina na entrega)',
+        'money': 'Dinheiro (Trocar na entrega)'
+      };
+      
+      if (customerName && address && number && neighborhood && city) {
+        let fullAddress = `${address}, ${number}`;
+        if (complement) fullAddress += ` - ${complement}`;
+        fullAddress += `\n${neighborhood}\n${city}`;
+        
+        document.getElementById('orderSummaryText').innerHTML = `
+          <strong>👤 Cliente:</strong> ${customerName}<br>
+          <strong>📍 Endereço:</strong> ${fullAddress.replace(/\n/g, '<br>')}<br>
+          <strong>💳 Pagamento:</strong> ${paymentText[payment]}<br>
+          <strong>💰 Total:</strong> R$ ${total.toFixed(2).replace('.', ',')}
+        `;
+      } else {
+        document.getElementById('orderSummaryText').textContent = 'Preencha os dados para ver o resumo';
+      }
+    }
+
+    function finalizeOrder() {
+      if (cart.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+      
+      const customerName = document.getElementById('customerName').value;
+      const address = document.getElementById('address').value;
+      const number = document.getElementById('number').value;
+      const complement = document.getElementById('complement').value;
+      const neighborhood = document.getElementById('neighborhood').value;
+      const city = document.getElementById('city').value;
+      const notes = document.getElementById('notes').value;
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      
+      if (!customerName.trim() || !address.trim() || !number.trim() || !neighborhood.trim() || !city.trim()) {
+        alert('Por favor, preencha todos os campos obrigatórios!');
+        return;
+      }
+      
+      // Simular processamento do pedido
+      const finalizeBtn = document.getElementById('finalizeBtn');
+      finalizeBtn.disabled = true;
+      finalizeBtn.textContent = '⏳ Processando...';
+      
+      setTimeout(() => {
+        // Montar mensagem de confirmação
+        let fullAddress = `${address}, ${number}`;
+        if (complement) fullAddress += ` - ${complement}`;
+        fullAddress += `\n${neighborhood}\n${city}`;
+        
+        const total = cart.reduce((sum, item) => {
+          return sum + (parseFloat(item.price.replace('R$ ', '').replace(',', '.')) * item.quantity);
+        }, 0);
+        
+        const paymentText = {
+          'pix': 'PIX',
+          'card': 'Cartão (Máquina na entrega)',
+          'money': 'Dinheiro'
+        };
+        
+        // Mostrar mensagem de confirmação com detalhes
+        const confirmationMessage = `
+          <div style="text-align: left; padding: 20px; background: #f8f9fa; border-radius: 10px; margin: 20px 0; font-family: 'Poppins', Arial, sans-serif;">
+            <h3 style="color: #28a745; margin-bottom: 15px; font-size: 20px;">📋 PEDIDO CONFIRMADO!</h3>
+            
+            <div style="margin-bottom: 10px; font-size: 14px;">
+              <strong>👤 Cliente:</strong> <span style="color: #333;">${customerName}</span>
+            </div>
+            
+            <div style="margin-bottom: 10px; font-size: 14px;">
+              <strong>📍 Endereço de Entrega:</strong><br>
+              <span style="color: #333;">${fullAddress.replace(/\n/g, '<br>')}</span>
+            </div>
+            
+            <div style="margin-bottom: 10px; font-size: 14px;">
+              <strong>💳 Forma de Pagamento:</strong> <span style="color: #333;">${paymentText[payment]}</span>
+            </div>
+            
+            <div style="margin-bottom: 10px; font-size: 14px;">
+              <strong>🍔 Itens do Pedido:</strong><br>
+              <span style="color: #333;">${cart.map(item => `• ${item.quantity}x ${item.name} - ${item.price}`).join('<br>')}</span>
+            </div>
+            
+            <div style="margin-bottom: 10px; font-size: 14px;">
+              <strong>💰 Total:</strong> <span style="color: #c62828; font-size: 16px;">R$ ${total.toFixed(2).replace('.', ',')}</span>
+            </div>
+            
+            ${notes ? `<div style="margin-bottom: 10px; font-size: 14px;"><strong>📝 Observações:</strong> <span style="color: #333;">${notes}</span></div>` : ''}
+            
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd; font-size: 14px;">
+              <strong>⏰ Tempo estimado:</strong> <span style="color: #333;">30-45 minutos</span><br>
+              <strong>📞 Contato:</strong> <span style="color: #333;">(13) 99806-4151</span>
+            </div>
+          </div>
+        `;
+        
+        // Mostrar mensagem de sucesso
+        document.getElementById('successMessage').innerHTML = confirmationMessage;
+        document.getElementById('successMessage').style.display = 'block';
+        document.getElementById('whatsappBtn').style.display = 'none';
+        document.getElementById('finalizeBtn').style.display = 'none';
+        
+        // Limpar carrinho após envio
+        cart = [];
+        updateCart();
+        document.getElementById('customerName').value = '';
+        document.getElementById('address').value = '';
+        document.getElementById('number').value = '';
+        document.getElementById('complement').value = '';
+        document.getElementById('neighborhood').value = '';
+        document.getElementById('city').value = '';
+        document.getElementById('notes').value = '';
+        closeCart();
+        
+        // Resetar botões após 10 segundos
+        setTimeout(() => {
+          // Não limpar a mensagem - manter visível para o cliente
+          document.getElementById('whatsappBtn').style.display = 'block';
+          document.getElementById('finalizeBtn').style.display = 'block';
+          finalizeBtn.disabled = false;
+          finalizeBtn.textContent = '🚀 Finalizar Pedido no Site';
+          
+          // Apenas fechar o modal após 15 segundos, mas manter a mensagem se o cliente abrir novamente
+          setTimeout(() => {
+            closeCart();
+          }, 5000);
+        }, 10000);
+      }, 2000);
+    }
+
+    function sendOrder() {
+      if (cart.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+      
+      const customerName = document.getElementById('customerName').value;
+      const address = document.getElementById('address').value;
+      const number = document.getElementById('number').value;
+      const complement = document.getElementById('complement').value;
+      const neighborhood = document.getElementById('neighborhood').value;
+      const city = document.getElementById('city').value;
+      const notes = document.getElementById('notes').value;
+      
+      if (!customerName.trim() || !address.trim() || !number.trim() || !neighborhood.trim() || !city.trim()) {
+        alert('Por favor, preencha todos os campos obrigatórios!');
+        return;
+      }
+      
+      let fullAddress = `${address}, ${number}`;
+      if (complement.trim()) {
+        fullAddress += ` - ${complement}`;
+      }
+      fullAddress += `\n${neighborhood}\n${city}`;
+      
+      let orderText = '🍔 *NOVO PEDIDO - CARDÁPIO DIGITAL*%0A%0A';
+      orderText += `👤 *Cliente:* ${customerName}%0A%0A`;
+      orderText += '📋 *Itens do pedido:*%0A';
+      
+      cart.forEach(item => {
+        orderText += `• ${item.quantity}x ${item.name} - ${item.price}%0A`;
+      });
+      
+      const total = cart.reduce((sum, item) => {
+        return sum + (parseFloat(item.price.replace('R$ ', '').replace(',', '.')) * item.quantity);
+      }, 0);
+      
+      orderText += `%0A💰 *Total: R$ ${total.toFixed(2).replace('.', ',')}*%0A`;
+      orderText += `%0A📍 *Endereço de Entrega:*%0A${fullAddress.replace(/\n/g, '%0A')}%0A`;
+      
+      if (notes.trim()) {
+        orderText += `%0A📝 *Observações:*%0A${notes}%0A`;
+      }
+      
+      const whatsappUrl = `https://wa.me/5513998064151?text=${orderText}`;
+      window.open(whatsappUrl, '_blank');
+      
+      // Limpar carrinho após envio
+      cart = [];
+      updateCart();
+      document.getElementById('customerName').value = '';
+      document.getElementById('address').value = '';
+      document.getElementById('number').value = '';
+      document.getElementById('complement').value = '';
+      document.getElementById('neighborhood').value = '';
+      document.getElementById('city').value = '';
+      document.getElementById('notes').value = '';
+      closeCart();
+    }
+
+    function showHighlights() {
+      menu.innerHTML = '';
+      const highlights = [
+        {name: 'Hambúrguer Clássico', img:'https://picsum.photos/400/200?food1', desc:'Pão, carne, queijo e salada.', price:'R$ 18,00'},
+        {name: 'Hambúrguer Duplo', img:'https://picsum.photos/400/200?food5', desc:'Carne dupla, queijo, bacon e alface.', price:'R$ 25,00'},
+        {name: 'Hambúrguer Veggie', img:'https://picsum.photos/400/200?food6', desc:'Hambúrguer de grão-de-bico, alface e tomate.', price:'R$ 20,00'},
+        {name: 'Pizza de Calabresa', img:'https://picsum.photos/400/200?food2', desc:'Queijo, calabresa e cebola.', price:'R$ 35,00'}
+      ];
+      highlights.forEach(item => {
+        menu.innerHTML += `<div class='item'><img src='${item.img}' alt='${item.name}'><div class='info'><h2>${item.name}</h2><p>${item.desc}</p><p class='price'>${item.price}</p><button class='add-to-cart' onclick='addToCart(${JSON.stringify(item)})'>🛒 Adicionar</button></div></div>`;
+      });
+    }
+
+    function filterMenu(category) {
+      menu.innerHTML = '';
+      let items = [];
+      if(category === 'comidas') {
+        const categories = {
+          'Pizzas': [
+            {name: 'Pizza de Calabresa', img:'https://picsum.photos/400/200?food2', desc:'Queijo, calabresa e cebola.', price:'R$ 35,00'},
+            {name: 'Pizza 4 Queijos', img:'https://picsum.photos/400/200?food3', desc:'Queijo mussarela, parmesão, gorgonzola e provolone.', price:'R$ 35,00'}
+          ],
+          'Hambúrgueres': [
+            {name: 'Hambúrguer Clássico', img:'https://picsum.photos/400/200?food1', desc:'Pão, carne, queijo e salada.', price:'R$ 18,00'},
+            {name: 'Hambúrguer Duplo', img:'https://picsum.photos/400/200?food5', desc:'Carne dupla, queijo, bacon e alface.', price:'R$ 25,00'},
+            {name: 'Hambúrguer Veggie', img:'https://picsum.photos/400/200?food6', desc:'Hambúrguer de grão-de-bico, alface e tomate.', price:'R$ 20,00'}
+          ]
+        };
+
+        for (const [categoryName, categoryItems] of Object.entries(categories)) {
+          menu.innerHTML += `<h2 style='color: #c62828; margin: 30px 0 15px 0; font-size: 24px; text-align: center;'>${categoryName}</h2>`;
+          menu.innerHTML += `<div class='menu-row' style='display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 30px;'>`;
+          categoryItems.forEach(item => {
+            menu.innerHTML += `<div class='item'><img src='${item.img}' alt='${item.name}'><div class='info'><h2>${item.name}</h2><p>${item.desc}</p><p class='price'>${item.price}</p><button class='add-to-cart' onclick='addToCart(${JSON.stringify(item)})'>🛒 Adicionar</button></div></div>`;
+          });
+          menu.innerHTML += `</div>`;
+        }
+      } else if(category === 'bebidas') {
+        menu.innerHTML += `<h2 style='color: #c62828; margin: 30px 0 15px 0; font-size: 24px; text-align: center;'>Bebidas</h2>`;
+        menu.innerHTML += `<div style='display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 30px;'>`;
+        items = [
+          {name: 'Suco De Laranja', img:'https://picsum.photos/400/200?food3', desc:'Suco de Laranja', price:'R$ 7,00'},
+          {name: 'Suco De Acerola', img:'https://picsum.photos/400/200?food3', desc:'Suco de Acerola.', price:'R$ 7,00'},
+          {name: 'Suco De Maracujá', img:'https://picsum.photos/400/200?food3', desc:'Suco de Maracujá.', price:'R$ 7,00'},
+          {name: 'Coca Cola Zero', img:'https://picsum.photos/400/200?food3', desc:'Coca-Cola Zero, você poderá pedir limão e Gelo', price:'R$ 7,00'},
+        ];
+        items.forEach(item => {
+          menu.innerHTML += `<div class='item'><img src='${item.img}' alt='${item.name}'><div class='info'><h2>${item.name}</h2><p>${item.desc}</p><p class='price'>${item.price}</p><button class='add-to-cart' onclick='addToCart(${JSON.stringify(item)})'>🛒 Adicionar</button></div></div>`;
+        });
+        menu.innerHTML += `</div>`;
+      } else if(category === 'doces') {
+        menu.innerHTML += `<h2 style='color: #c62828; margin: 30px 0 15px 0; font-size: 24px; text-align: center;'>Doces</h2>`;
+        menu.innerHTML += `<div style='display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 30px;'>`;
+        items = [
+          {name: 'Brigadeiro', img:'https://picsum.photos/400/200?food4', desc:'Chocolate com granulado.', price:'R$ 5,00'},
+          {name: 'Bolo Red Velvet', img:'https://picsum.photos/400/200?food3', desc:'', price:'R$ 15,00'},
+          {name: 'Torta de Limão', img:'https://picsum.photos/400/200?food3', desc:'.', price:'R$ 12,00'},
+        ];
+        items.forEach(item => {
+          menu.innerHTML += `<div class='item'><img src='${item.img}' alt='${item.name}'><div class='info'><h2>${item.name}</h2><p>${item.desc}</p><p class='price'>${item.price}</p><button class='add-to-cart' onclick='addToCart(${JSON.stringify(item)})'>🛒 Adicionar</button></div></div>`;
+        });
+        menu.innerHTML += `</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
+
+
